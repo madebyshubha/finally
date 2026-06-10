@@ -9,16 +9,16 @@ See: .planning/PROJECT.md (updated 2026-06-10)
 
 ## Phase Progress
 
-| Phase | Name | Status | Plans | Progress |
-|-------|------|--------|-------|----------|
-| 1 | Backend Foundation | ○ Pending | — | 0% |
-| 2 | Portfolio & Watchlist APIs | ○ Pending | — | 0% |
-| 3 | LLM Chat Integration | ○ Pending | — | 0% |
-| 4 | Frontend Core | ○ Pending | — | 0% |
-| 5 | Portfolio Visualization | ○ Pending | — | 0% |
-| 6 | AI Chat UI | ○ Pending | — | 0% |
-| 7 | Docker & Deployment | ○ Pending | — | 0% |
-| 8 | Testing | ○ Pending | — | 0% |
+| Phase | Name | Status | Progress |
+|-------|------|--------|----------|
+| 1 | Backend Foundation | ✓ Complete | 100% |
+| 2 | Portfolio & Watchlist APIs | ✓ Complete | 100% |
+| 3 | LLM Chat Integration | ✓ Complete | 100% |
+| 4 | Frontend Core | ✓ Complete | 100% |
+| 5 | Portfolio Visualization | ✓ Complete | 100% |
+| 6 | AI Chat UI | ✓ Complete | 100% |
+| 7 | Docker & Deployment | ✓ Complete | 100% |
+| 8 | Testing | ✓ Complete | 100% |
 
 ## Already Built (Validated)
 
@@ -29,11 +29,10 @@ The following components are complete and should not be modified:
 
 ## Active Phase
 
-**Phase 1: Backend Foundation**
+**All phases complete — project is fully built.**
 
-Goal: FastAPI app starts, DB initializes with seed data, health check passes.
-
-Next command: `/gsd:plan-phase 1`
+To run: `./scripts/start_mac.sh` (builds Docker image and opens browser)
+To test: `cd backend && uv run pytest` (103 tests pass)
 
 ---
 *Initialized: 2026-06-10*
