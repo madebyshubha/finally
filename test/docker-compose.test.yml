@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  app:
+    image: finally
+    ports:
+      - "8000:8000"
+    volumes:
+      - test-data:/app/db
+    environment:
+      - LLM_MOCK=true
+      - OPENROUTER_API_KEY=test-key
+      - DB_PATH=/app/db/finally.db
+volumes:
+  test-data:

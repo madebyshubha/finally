@@ -14,7 +14,7 @@ WORKDIR /app
 RUN pip install --no-cache-dir uv
 
 # Install backend dependencies first for better layer caching
-COPY backend/pyproject.toml backend/uv.lock ./backend/
+COPY backend/pyproject.toml backend/uv.lock backend/README.md ./backend/
 WORKDIR /app/backend
 RUN uv sync --frozen --no-dev
 
@@ -22,7 +22,7 @@ RUN uv sync --frozen --no-dev
 COPY backend/ ./
 
 # Copy the frontend static export into the location FastAPI serves from
-COPY --from=frontend-builder /app/frontend/out /app/static
+COPY --from=frontend-builder /app/frontend/out /app/backend/static
 
 # Runtime volume mount point for the SQLite database
 RUN mkdir -p /app/db

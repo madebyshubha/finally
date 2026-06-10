@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: FinAlly
+        - generic [ref=e6]: AI Trading Workstation
+      - generic [ref=e7]:
+        - generic [ref=e8]:
+          - generic [ref=e9]: Total Value
+          - generic [ref=e10]: $0.00
+        - generic [ref=e11]:
+          - generic [ref=e12]: Cash
+          - generic [ref=e13]: $0.00
+        - generic [ref=e14]:
+          - generic [ref=e15]: Unrealized P&L
+          - generic [ref=e16]: +$0.00 (0.00%)
+        - generic [ref=e19]: CONNECTING
+    - generic [ref=e20]:
+      - complementary [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]: Watchlist
+          - table [ref=e25]:
+            - rowgroup [ref=e26]:
+              - row "Sym Last Chg% Trend" [ref=e27]:
+                - columnheader "Sym" [ref=e28]
+                - columnheader "Last" [ref=e29]
+                - columnheader "Chg%" [ref=e30]
+                - columnheader "Trend" [ref=e31]
+                - columnheader [ref=e32]
+            - rowgroup
+          - generic [ref=e34]:
+            - textbox "Add ticker" [ref=e35]:
+              - /placeholder: Add ticker…
+            - button "Add" [ref=e36] [cursor=pointer]
+      - main [ref=e37]:
+        - generic [ref=e39]:
+          - generic [ref=e40]:
+            - generic [ref=e42]: —
+            - generic [ref=e43]: Live Chart
+          - table [ref=e46]:
+            - row [ref=e47]:
+              - cell
+              - cell [ref=e48]:
+                - link "Charting by TradingView" [ref=e52] [cursor=pointer]:
+                  - /url: https://www.tradingview.com/?utm_medium=lwc-link&utm_campaign=lwc-chart&utm_source=localhost/
+                  - img [ref=e53]
+              - cell [ref=e57]
+            - row [ref=e61]:
+              - cell
+              - cell [ref=e62]
+              - cell [ref=e66]
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e71]: Portfolio Heatmap
+            - generic [ref=e73]: No positions yet
+          - generic [ref=e74]:
+            - generic [ref=e75]: Portfolio Value
+            - generic [ref=e77]: Accumulating history…
+          - generic [ref=e78]:
+            - generic [ref=e79]: Positions
+            - generic [ref=e81]: No open positions
+        - generic [ref=e82]:
+          - generic [ref=e83]: Trade
+          - textbox "Trade ticker" [ref=e84]:
+            - /placeholder: Ticker
+          - spinbutton "Trade quantity" [ref=e85]
+          - button "BUY" [ref=e86] [cursor=pointer]
+          - button "SELL" [ref=e87] [cursor=pointer]
+      - complementary [ref=e88]:
+        - generic [ref=e89]:
+          - generic [ref=e90]: AI Assistant
+          - generic [ref=e92]:
+            - text: Ask FinAlly to analyze your portfolio or execute trades.
+            - generic [ref=e93]:
+              - paragraph [ref=e94]: “Buy 10 shares of NVDA”
+              - paragraph [ref=e95]: “How is my portfolio doing?”
+              - paragraph [ref=e96]: “Add PYPL to my watchlist”
+          - generic [ref=e98]:
+            - textbox "Chat message" [ref=e99]:
+              - /placeholder: Message FinAlly…
+            - button "Send" [ref=e100] [cursor=pointer]
+  - alert [ref=e101]
