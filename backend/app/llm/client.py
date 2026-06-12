@@ -45,10 +45,28 @@ async def call_llm(
         )
         content = response.choices[0].message.content or "{}"
         data = json.loads(content)
+
+        # If the LLM returned JSON but is missing the required `message` field,
+        # try to salvage a readable reply from other common field names.
+        if "message" not in data:
+            logger.warning("LLM response missing 'message' field, data keys: %s", list(data.keys()))
+            fallback_msg = (
+                data.get("response")
+                or data.get("reply")
+                or data.get("content")
+                or data.get("text")
+                or "I couldn't format my response correctly. Please try again."
+            )
+            data["message"] = fallback_msg
+
         return ChatResponse.model_validate(data)
+
     except json.JSONDecodeError as e:
         logger.warning("LLM returned invalid JSON: %s", e)
         return ChatResponse(message="I encountered an issue processing my response. Please try again.")
+    except ValidationError as e:
+        logger.warning("LLM response schema validation failed: %s", e)
+        return ChatResponse(message="I generated a response, but it didn't match my required format. Please try again.")
     except Exception as e:
         logger.error("LLM call failed: %s", e)
-        return ChatResponse(message=f"I'm temporarily unavailable. Error: {type(e).__name__}")
+        return ChatResponse(message="I'm having trouble responding right now. Please try again in a moment.")

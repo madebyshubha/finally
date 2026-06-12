@@ -69,47 +69,90 @@ export function ChatPanel({ onTradeExecuted }: ChatPanelProps) {
   return (
     <div
       className="flex flex-col h-full"
-      style={{ borderLeft: "1px solid #30363d" }}
+      style={{ borderLeft: "1px solid #21262d", background: "linear-gradient(180deg, #0d1117 0%, #080c12 100%)" }}
     >
+      {/* Header */}
       <div
-        className="px-3 py-2 text-xs font-semibold uppercase tracking-widest shrink-0"
-        style={{ color: "#8b949e", borderBottom: "1px solid #30363d", backgroundColor: "#161b22" }}
+        className="shrink-0 px-4 py-3 flex items-center gap-2"
+        style={{
+          background: "linear-gradient(180deg, #111720 0%, #0d1117 100%)",
+          borderBottom: "1px solid #21262d",
+          boxShadow: "0 1px 0 rgba(168,85,247,0.08)",
+        }}
       >
-        AI Assistant
+        {/* AI icon */}
+        <div
+          style={{
+            width: 22, height: 22, borderRadius: 6,
+            background: "linear-gradient(135deg, #7c3aed, #a855f7)",
+            boxShadow: "0 0 8px rgba(168,85,247,0.5)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: 11, flexShrink: 0,
+          }}
+        >
+          ✦
+        </div>
+        <div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#e2e8f0", letterSpacing: "0.05em" }}>AI Assistant</div>
+          <div style={{ fontSize: 9, color: "#6e7681", letterSpacing: "0.1em" }}>POWERED BY OPENROUTER</div>
+        </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto p-3" style={{ gap: 12, display: "flex", flexDirection: "column" }}>
         {messages.map((msg, i) => (
           <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className="max-w-[90%]">
+            <div style={{ maxWidth: "88%" }}>
+              {/* Bubble */}
               <div
-                className="text-xs px-3 py-2 rounded-lg"
                 style={
                   msg.role === "user"
-                    ? { backgroundColor: "#753991", color: "#ffffff" }
-                    : { backgroundColor: "#161b22", color: "#c9d1d9", border: "1px solid #30363d" }
+                    ? {
+                        padding: "8px 12px",
+                        borderRadius: "12px 12px 2px 12px",
+                        background: "linear-gradient(135deg, #7c3aed, #a855f7)",
+                        boxShadow: "0 2px 8px rgba(168,85,247,0.3)",
+                        fontSize: 12,
+                        color: "#fff",
+                        lineHeight: 1.5,
+                      }
+                    : {
+                        padding: "8px 12px",
+                        borderRadius: "12px 12px 12px 2px",
+                        background: "rgba(17,23,32,0.9)",
+                        border: "1px solid rgba(56,189,248,0.12)",
+                        boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+                        fontSize: 12,
+                        color: "#c9d1d9",
+                        lineHeight: 1.5,
+                      }
                 }
               >
-                <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
+                <p className="whitespace-pre-wrap">{msg.content}</p>
               </div>
 
               {/* Trade confirmations */}
               {msg.trades_executed && msg.trades_executed.length > 0 && (
-                <div className="mt-1 space-y-1">
+                <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 3 }}>
                   {msg.trades_executed.map((t, j) => (
                     <div
                       key={j}
-                      className="text-xs px-2 py-1 rounded flex items-center gap-1"
                       style={{
-                        backgroundColor: t.side === "buy" ? "rgba(63,185,80,0.15)" : "rgba(248,81,73,0.15)",
-                        color: t.side === "buy" ? "#3fb950" : "#f85149",
-                        border: `1px solid ${t.side === "buy" ? "rgba(63,185,80,0.3)" : "rgba(248,81,73,0.3)"}`,
+                        padding: "4px 10px",
+                        borderRadius: 6,
+                        background: t.side === "buy" ? "rgba(34,197,94,0.1)" : "rgba(239,68,68,0.1)",
+                        border: `1px solid ${t.side === "buy" ? "rgba(34,197,94,0.3)" : "rgba(239,68,68,0.3)"}`,
+                        boxShadow: t.side === "buy" ? "0 0 6px rgba(34,197,94,0.15)" : "0 0 6px rgba(239,68,68,0.15)",
+                        color: t.side === "buy" ? "#22c55e" : "#ef4444",
+                        fontSize: 11,
+                        fontFamily: "'JetBrains Mono', monospace",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 6,
                       }}
                     >
-                      <span>{t.side === "buy" ? "▲" : "▼"}</span>
-                      <span className="font-mono">
-                        {t.side.toUpperCase()} {t.quantity} {t.ticker} @ ${t.price.toFixed(2)}
-                      </span>
+                      <span style={{ fontSize: 10 }}>{t.side === "buy" ? "▲" : "▼"}</span>
+                      <span>{t.side.toUpperCase()} {t.quantity} {t.ticker} @ ${t.price.toFixed(2)}</span>
                     </div>
                   ))}
                 </div>
@@ -117,20 +160,21 @@ export function ChatPanel({ onTradeExecuted }: ChatPanelProps) {
 
               {/* Watchlist changes */}
               {msg.watchlist_changes && msg.watchlist_changes.length > 0 && (
-                <div className="mt-1 space-y-1">
+                <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 3 }}>
                   {msg.watchlist_changes.map((wl, j) => (
                     <div
                       key={j}
-                      className="text-xs px-2 py-1 rounded"
                       style={{
-                        backgroundColor: "rgba(32,157,215,0.1)",
-                        color: "#209dd7",
-                        border: "1px solid rgba(32,157,215,0.25)",
+                        padding: "4px 10px",
+                        borderRadius: 6,
+                        background: "rgba(56,189,248,0.08)",
+                        border: "1px solid rgba(56,189,248,0.2)",
+                        color: "#38bdf8",
+                        fontSize: 11,
+                        fontFamily: "'JetBrains Mono', monospace",
                       }}
                     >
-                      <span className="font-mono">
-                        {wl.action === "add" ? "+" : "−"} {wl.ticker} watchlist
-                      </span>
+                      {wl.action === "add" ? "＋" : "－"} {wl.ticker} watchlist
                     </div>
                   ))}
                 </div>
@@ -139,41 +183,87 @@ export function ChatPanel({ onTradeExecuted }: ChatPanelProps) {
           </div>
         ))}
 
+        {/* Thinking indicator */}
         {loading && (
           <div className="flex justify-start">
             <div
-              className="text-xs px-3 py-2 rounded-lg"
-              style={{ backgroundColor: "#161b22", border: "1px solid #30363d", color: "#8b949e" }}
+              style={{
+                padding: "10px 14px",
+                borderRadius: "12px 12px 12px 2px",
+                background: "rgba(17,23,32,0.9)",
+                border: "1px solid rgba(56,189,248,0.12)",
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+              }}
             >
-              <span className="animate-pulse">Thinking…</span>
+              <span style={{ fontSize: 9, color: "#6e7681", letterSpacing: "0.1em" }}>THINKING</span>
+              <div style={{ display: "flex", gap: 3, alignItems: "center" }}>
+                <div className="typing-dot" />
+                <div className="typing-dot" />
+                <div className="typing-dot" />
+              </div>
             </div>
           </div>
         )}
         <div ref={bottomRef} />
       </div>
 
-      <div className="p-3 shrink-0" style={{ borderTop: "1px solid #30363d" }}>
-        <div className="flex gap-2">
+      {/* Input */}
+      <div
+        className="shrink-0 p-3"
+        style={{
+          borderTop: "1px solid #21262d",
+          background: "rgba(8,12,18,0.8)",
+        }}
+      >
+        <div style={{ display: "flex", gap: 8 }}>
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
             placeholder="Ask about your portfolio…"
             disabled={loading}
-            className="flex-1 px-3 py-2 rounded text-xs outline-none disabled:opacity-50"
             style={{
-              backgroundColor: "#0d1117",
+              flex: 1,
+              padding: "8px 12px",
+              borderRadius: 8,
+              fontSize: 12,
+              background: "rgba(17,23,32,0.8)",
               border: "1px solid #30363d",
               color: "#c9d1d9",
+              outline: "none",
+              transition: "border-color 0.2s, box-shadow 0.2s",
+              fontFamily: "'Inter', sans-serif",
+            }}
+            onFocus={(e) => {
+              e.target.style.borderColor = "rgba(168,85,247,0.5)";
+              e.target.style.boxShadow = "0 0 0 3px rgba(168,85,247,0.1)";
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = "#30363d";
+              e.target.style.boxShadow = "none";
             }}
           />
           <button
             onClick={sendMessage}
             disabled={loading || !input.trim()}
-            className="px-3 py-2 rounded text-xs font-bold disabled:opacity-40 transition-opacity"
-            style={{ backgroundColor: "#753991", color: "#ffffff" }}
+            style={{
+              padding: "8px 14px",
+              borderRadius: 8,
+              fontSize: 12,
+              fontWeight: 700,
+              border: "none",
+              cursor: loading || !input.trim() ? "not-allowed" : "pointer",
+              opacity: loading || !input.trim() ? 0.4 : 1,
+              background: "linear-gradient(135deg, #7c3aed, #a855f7)",
+              color: "#fff",
+              boxShadow: loading || !input.trim() ? "none" : "0 0 12px rgba(168,85,247,0.4)",
+              transition: "all 0.2s",
+              letterSpacing: "0.03em",
+            }}
           >
-            Send
+            Send ↑
           </button>
         </div>
       </div>

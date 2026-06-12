@@ -33,60 +33,144 @@ export function TradeBar({ onTrade, defaultTicker = "" }: TradeBarProps) {
     }
   };
 
+  const inputStyle: React.CSSProperties = {
+    background: "rgba(8,12,18,0.6)",
+    border: "1px solid #21262d",
+    color: "#e2e8f0",
+    borderRadius: 8,
+    padding: "7px 10px",
+    fontSize: 12,
+    fontFamily: "'JetBrains Mono', monospace",
+    outline: "none",
+    transition: "border-color 0.2s, box-shadow 0.2s",
+    width: "100%",
+  };
+
   return (
-    <div className="p-3" style={{ borderTop: "1px solid #30363d" }}>
+    <div
+      style={{
+        padding: "12px",
+        borderTop: "1px solid #21262d",
+        background: "linear-gradient(180deg, rgba(17,23,32,0.6) 0%, rgba(8,12,18,0.8) 100%)",
+      }}
+    >
+      {/* Label */}
       <div
-        className="text-xs font-semibold uppercase tracking-widest mb-2"
-        style={{ color: "#8b949e" }}
+        style={{
+          fontSize: 9,
+          fontWeight: 700,
+          letterSpacing: "0.2em",
+          color: "#38bdf8",
+          textTransform: "uppercase",
+          marginBottom: 8,
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+        }}
       >
-        Trade
+        <span style={{ color: "#38bdf8", opacity: 0.6 }}>◈</span>
+        Execute Trade
       </div>
-      <div className="flex gap-2 mb-2">
-        <input
-          value={ticker}
-          onChange={(e) => setTicker(e.target.value.toUpperCase())}
-          placeholder="Ticker"
-          maxLength={5}
-          className="flex-1 min-w-0 px-2 py-1.5 rounded text-xs font-mono outline-none"
-          style={{ backgroundColor: "#0d1117", border: "1px solid #30363d", color: "#c9d1d9" }}
-        />
-        <input
-          type="number"
-          value={quantity}
-          onChange={(e) => setQuantity(e.target.value)}
-          placeholder="Qty"
-          min={1}
-          className="w-16 px-2 py-1.5 rounded text-xs font-mono outline-none"
-          style={{ backgroundColor: "#0d1117", border: "1px solid #30363d", color: "#c9d1d9" }}
-        />
+
+      {/* Inputs */}
+      <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
+        <div style={{ flex: 1 }}>
+          <input
+            value={ticker}
+            onChange={(e) => setTicker(e.target.value.toUpperCase())}
+            placeholder="AAPL"
+            maxLength={5}
+            style={inputStyle}
+            onFocus={(e) => {
+              e.target.style.borderColor = "rgba(56,189,248,0.4)";
+              e.target.style.boxShadow = "0 0 0 3px rgba(56,189,248,0.08)";
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = "#21262d";
+              e.target.style.boxShadow = "none";
+            }}
+          />
+        </div>
+        <div style={{ width: 64 }}>
+          <input
+            type="number"
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            placeholder="Qty"
+            min={1}
+            style={inputStyle}
+            onFocus={(e) => {
+              e.target.style.borderColor = "rgba(56,189,248,0.4)";
+              e.target.style.boxShadow = "0 0 0 3px rgba(56,189,248,0.08)";
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = "#21262d";
+              e.target.style.boxShadow = "none";
+            }}
+          />
+        </div>
       </div>
-      <div className="flex gap-2">
+
+      {/* Buttons */}
+      <div style={{ display: "flex", gap: 6 }}>
         <button
           onClick={() => execute("buy")}
           disabled={loading !== null}
-          className="flex-1 py-1.5 rounded text-xs font-bold disabled:opacity-40 transition-opacity"
-          style={{ backgroundColor: "#3fb950", color: "#0d1117" }}
+          className="btn-buy"
+          style={{
+            flex: 1,
+            padding: "8px 0",
+            borderRadius: 8,
+            border: "none",
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            color: "#fff",
+            cursor: loading !== null ? "not-allowed" : "pointer",
+            opacity: loading !== null ? 0.5 : 1,
+            fontFamily: "'Inter', sans-serif",
+          }}
         >
-          {loading === "buy" ? "…" : "BUY"}
+          {loading === "buy" ? "…" : "▲ BUY"}
         </button>
         <button
           onClick={() => execute("sell")}
           disabled={loading !== null}
-          className="flex-1 py-1.5 rounded text-xs font-bold disabled:opacity-40 transition-opacity"
-          style={{ backgroundColor: "#f85149", color: "#ffffff" }}
-        >
-          {loading === "sell" ? "…" : "SELL"}
-        </button>
-      </div>
-      {feedback && (
-        <div
-          className="mt-2 text-xs px-2 py-1 rounded"
+          className="btn-sell"
           style={{
-            color: feedback.type === "ok" ? "#3fb950" : "#f85149",
-            backgroundColor: feedback.type === "ok" ? "rgba(63,185,80,0.1)" : "rgba(248,81,73,0.1)",
+            flex: 1,
+            padding: "8px 0",
+            borderRadius: 8,
+            border: "none",
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            color: "#fff",
+            cursor: loading !== null ? "not-allowed" : "pointer",
+            opacity: loading !== null ? 0.5 : 1,
+            fontFamily: "'Inter', sans-serif",
           }}
         >
-          {feedback.msg}
+          {loading === "sell" ? "…" : "▼ SELL"}
+        </button>
+      </div>
+
+      {/* Feedback */}
+      {feedback && (
+        <div
+          style={{
+            marginTop: 8,
+            padding: "5px 10px",
+            borderRadius: 6,
+            fontSize: 11,
+            fontFamily: "'JetBrains Mono', monospace",
+            color: feedback.type === "ok" ? "#22c55e" : "#ef4444",
+            background: feedback.type === "ok" ? "rgba(34,197,94,0.08)" : "rgba(239,68,68,0.08)",
+            border: `1px solid ${feedback.type === "ok" ? "rgba(34,197,94,0.25)" : "rgba(239,68,68,0.25)"}`,
+            boxShadow: feedback.type === "ok" ? "0 0 8px rgba(34,197,94,0.1)" : "0 0 8px rgba(239,68,68,0.1)",
+          }}
+        >
+          {feedback.type === "ok" ? "✓ " : "✗ "}{feedback.msg}
         </div>
       )}
     </div>

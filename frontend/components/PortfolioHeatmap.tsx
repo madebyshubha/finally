@@ -17,7 +17,9 @@ function getColor(pnlPct: number): string {
 }
 
 function CustomContent(props: any) {
-  const { x, y, width, height, name, pnlPct, price } = props;
+  const { x, y, width, height, name, pnlPct } = props;
+  // Guard: recharts v3 passes undefined props for root/parent nodes during Treemap layout
+  if (x == null || y == null || width == null || height == null || name == null || pnlPct == null) return null;
   if (width < 40 || height < 30) return null;
   return (
     <g>
@@ -92,7 +94,10 @@ export function PortfolioHeatmap({ positions }: HeatmapProps) {
             fontSize: 11,
           }}
           formatter={(_: any, __: any, props: any) => {
+            // Guard: props.payload can be undefined in recharts v3 Treemap tooltip
+            if (!props?.payload) return ["", ""];
             const { name, pnlPct, pnl, size } = props.payload;
+            if (size == null || pnl == null || pnlPct == null || name == null) return ["", ""];
             return [
               `$${size.toFixed(2)} | P&L: ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (${pnlPct.toFixed(1)}%)`,
               name,

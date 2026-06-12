@@ -1,61 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --border: #30363d;
+  --bg: #080c12;
+  --bg2: #0d1117;
+  --surface: #111720;
+  --surface2: #161b22;
+  --border: #21262d;
+  --border2: #30363d;
   --text: #c9d1d9;
-  --dim: #8b949e;
-  --yellow: #ecad0a;
-  --blue: #209dd7;
-  --purple: #753991;
-  --up: #3fb950;
-  --down: #f85149;
+  --dim: #6e7681;
+  --yellow: #f0b429;
+  --yellow-glow: rgba(240,180,41,0.25);
+  --blue: #38bdf8;
+  --blue-glow: rgba(56,189,248,0.2);
+  --purple: #a855f7;
+  --purple-glow: rgba(168,85,247,0.2);
+  --up: #22c55e;
+  --up-glow: rgba(34,197,94,0.2);
+  --down: #ef4444;
+  --down-glow: rgba(239,68,68,0.2);
+  --cyan: #06b6d4;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
   font-size: 13px;
   height: 100%;
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Price flash animations */
+/* ─── Grid background ─────────────────────────────────────── */
+body {
+  background-image:
+    linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Gradient text ───────────────────────────────────────── */
+.gradient-text-yellow {
+  background: linear-gradient(135deg, #f0b429 0%, #ffd700 50%, #f0b429 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow utilities ──────────────────────────────────────── */
+.glow-yellow { box-shadow: 0 0 12px var(--yellow-glow), 0 0 24px rgba(240,180,41,0.1); }
+.glow-blue   { box-shadow: 0 0 12px var(--blue-glow), 0 0 24px rgba(56,189,248,0.1); }
+.glow-green  { box-shadow: 0 0 12px var(--up-glow); }
+.glow-red    { box-shadow: 0 0 12px var(--down-glow); }
+.glow-purple { box-shadow: 0 0 12px var(--purple-glow); }
+.text-glow-yellow { text-shadow: 0 0 8px rgba(240,180,41,0.6); }
+.text-glow-blue   { text-shadow: 0 0 8px rgba(56,189,248,0.5); }
+
+/* ─── Price flash animations ──────────────────────────────── */
 @keyframes flash-up {
-  0% { background-color: rgba(63, 185, 80, 0.35); }
-  100% { background-color: transparent; }
+  0%   { background-color: rgba(34,197,94,0.4); box-shadow: inset 0 0 8px rgba(34,197,94,0.2); }
+  100% { background-color: transparent; box-shadow: none; }
 }
-
 @keyframes flash-down {
-  0% { background-color: rgba(248, 81, 73, 0.35); }
-  100% { background-color: transparent; }
+  0%   { background-color: rgba(239,68,68,0.4); box-shadow: inset 0 0 8px rgba(239,68,68,0.2); }
+  100% { background-color: transparent; box-shadow: none; }
+}
+.flash-up   { animation: flash-up 600ms ease-out forwards; }
+.flash-down { animation: flash-down 600ms ease-out forwards; }
+
+/* ─── Status dot animations ───────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.status-dot-connected::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--up);
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+.status-dot { position: relative; display: inline-flex; }
+
+/* ─── Typing dots ─────────────────────────────────────────── */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%            { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+.typing-dot:nth-child(1) { animation: typing-dot 1.2s ease-in-out infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.2s ease-in-out infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.2s ease-in-out infinite 0.4s; }
+
+/* ─── Shimmer effect ──────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
 }
 
-.flash-up {
-  animation: flash-up 500ms ease-out forwards;
+/* ─── Logo glow animation ─────────────────────────────────── */
+@keyframes logo-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(240,180,41,0.5)); }
+  50%       { filter: drop-shadow(0 0 10px rgba(240,180,41,0.8)); }
 }
+.logo-glow { animation: logo-pulse 3s ease-in-out infinite; }
 
-.flash-down {
-  animation: flash-down 500ms ease-out forwards;
+/* ─── Number ticker animation ─────────────────────────────── */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+.count-up { animation: count-up 0.3s ease-out; }
 
-/* Custom scrollbar */
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: var(--surface); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--dim); }
+/* ─── Custom scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); box-shadow: 0 0 6px var(--blue-glow); }
 
-/* Remove number spinners */
+/* ─── Remove number spinners ──────────────────────────────── */
 input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* ─── Button hover effects ────────────────────────────────── */
+.btn-buy {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
 }
+.btn-buy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-buy:hover { box-shadow: 0 0 16px rgba(34,197,94,0.5), 0 0 32px rgba(34,197,94,0.2); transform: translateY(-1px); }
+.btn-buy:hover::after { opacity: 1; }
+.btn-buy:active { transform: translateY(0); }
+
+.btn-sell {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-sell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-sell:hover { box-shadow: 0 0 16px rgba(239,68,68,0.5), 0 0 32px rgba(239,68,68,0.2); transform: translateY(-1px); }
+.btn-sell:hover::after { opacity: 1; }
+.btn-sell:active { transform: translateY(0); }
+
+/* ─── Panel glass effect ──────────────────────────────────── */
+.glass-panel {
+  background: rgba(17,23,32,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56,189,248,0.08);
+}
+
+/* ─── Mono numbers ────────────────────────────────────────── */
+.font-mono, .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace; }

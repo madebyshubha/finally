@@ -95,22 +95,28 @@ export default function TradingDashboard() {
   };
 
   const tabStyle = (tab: BottomTab) => ({
-    color: bottomTab === tab ? "#ecad0a" : "#8b949e",
-    borderBottom: bottomTab === tab ? "2px solid #ecad0a" : "2px solid transparent",
+    color: bottomTab === tab ? "#38bdf8" : "#6e7681",
+    borderBottom: bottomTab === tab ? "2px solid #38bdf8" : "2px solid transparent",
     cursor: "pointer",
-    fontSize: 11,
-    padding: "4px 12px",
-    fontWeight: bottomTab === tab ? 600 : 400,
+    fontSize: 10,
+    padding: "5px 14px",
+    fontWeight: bottomTab === tab ? 700 : 400,
     background: "transparent",
     border: "none",
+    borderBottomWidth: 2,
+    borderBottomStyle: "solid" as const,
+    borderBottomColor: bottomTab === tab ? "#38bdf8" : "transparent",
     textTransform: "uppercase" as const,
-    letterSpacing: "0.05em",
+    letterSpacing: "0.12em",
+    textShadow: bottomTab === tab ? "0 0 8px rgba(56,189,248,0.5)" : "none",
+    transition: "color 0.2s, text-shadow 0.2s",
+    fontFamily: "'Inter', sans-serif",
   });
 
   return (
     <div
       className="flex flex-col h-full"
-      style={{ backgroundColor: "#0d1117", color: "#c9d1d9" }}
+      style={{ backgroundColor: "#080c12", color: "#c9d1d9" }}
     >
       <Header
         totalValue={portfolio.total_value}
@@ -155,7 +161,7 @@ export default function TradingDashboard() {
             {/* Tab bar */}
             <div
               className="flex shrink-0"
-              style={{ borderBottom: "1px solid #30363d", backgroundColor: "#161b22" }}
+              style={{ borderBottom: "1px solid #21262d", backgroundColor: "rgba(8,12,18,0.8)" }}
             >
               <button style={tabStyle("heatmap")} onClick={() => setBottomTab("heatmap")}>
                 Heatmap
